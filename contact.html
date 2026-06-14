@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact &amp; Book – TECH VAULT</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <span class="logo-icon"></span>
+        <span class="logo-text">TechVault<span class="accent">Kenya</span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="#booking" class="nav-cta">Book a Service</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <p class="eyebrow">Get in Touch</p>
+    <h1>Contact &amp; Bookings</h1>
+    <p>Reach out via the form below or book a service directly. We respond within 2 business hours.</p>
+  </section>
+
+  <!-- CONTACT + BOOKING GRID -->
+  <section class="contact-section">
+    <div class="contact-grid">
+
+      <!-- CONTACT INFO -->
+      <div class="contact-info">
+        <h2>Our Details</h2>
+
+        <div class="info-item">
+          <span class="info-icon">📧</span>
+          <div>
+            <strong>Email</strong>
+            <p><a href="mailto:mercymwende@gmail.com">mercymwende@gmail.com</a></p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">📞</span>
+          <div>
+            <strong>Phone / WhatsApp</strong>
+            <p><a href="tel:+254700000000">+254 797 615 639</a></p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon"></span>
+          <div>
+            <strong>Location</strong>
+            <p>Kathiani, Machakos County<br/>Kenya</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon"></span>
+          <div>
+            <strong>Working Hours</strong>
+            <p>Mon – Fri: 8:00 AM – 6:00 PM<br/>
+               Sat: 9:00 AM – 3:00 PM<br/>
+               Sun: Emergency calls only</p>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <h4>Follow Us</h4>
+          <div class="social-row">
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-btn">𝕏 Twitter</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn">in LinkedIn</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn">f Facebook</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="contact-form-wrap">
+        <h2>Send a Message</h2>
+        <form class="contact-form" onsubmit="handleContact(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-name">Full Name *</label>
+              <input type="text" id="c-name" name="name" placeholder="Jane Mwangi" required />
+            </div>
+            <div class="form-group">
+              <label for="c-email">Email Address *</label>
+              <input type="email" id="c-email" name="email" placeholder="jane@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c-phone">Phone Number</label>
+            <input type="tel" id="c-phone" name="phone" placeholder="+254 7XX XXX XXX" />
+          </div>
+          <div class="form-group">
+            <label for="c-subject">Subject *</label>
+            <input type="text" id="c-subject" name="subject" placeholder="Quick question about pricing..." required />
+          </div>
+          <div class="form-group">
+            <label for="c-message">Message *</label>
+            <textarea id="c-message" name="message" rows="5" placeholder="Tell us what you need help with..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+        <div class="form-success" id="contact-success" style="display:none;">
+          Message sent! We'll get back to you within 2 hours.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING SECTION -->
+  <section class="booking-section" id="booking">
+    <div class="section-header">
+      <p class="section-label">Appointments</p>
+      <h2>Book a Service</h2>
+      <p class="section-sub">Fill in the form below to schedule a service or free consultation. We'll confirm via email or WhatsApp.</p>
+    </div>
+
+    <div class="booking-wrap">
+      <form class="booking-form" onsubmit="handleBooking(event)">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="b-name">Full Name *</label>
+            <input type="text" id="b-name" name="bname" placeholder="John Kamau" required />
+          </div>
+          <div class="form-group">
+            <label for="b-email">Email Address *</label>
+            <input type="email" id="b-email" name="bemail" placeholder="john@company.co.ke" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="b-phone">Phone / WhatsApp *</label>
+            <input type="tel" id="b-phone" name="bphone" placeholder="+254 7XX XXX XXX" required />
+          </div>
+          <div class="form-group">
+            <label for="b-location">Your Location *</label>
+            <input type="text" id="b-location" name="blocation" placeholder="e.g. Westlands, Machakos" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="b-service">Service Required *</label>
+          <select id="b-service" name="bservice" required>
+            <option value="" disabled selected>— Select a service —</option>
+            <option value="web">Website Development (from Ksh 25,000)</option>
+            <option value="install">System Installation &amp; Setup (Ksh 2,500)</option>
+            <option value="network">Networking &amp; CCTV (from Ksh 8,000)</option>
+            <option value="design">Graphic Design &amp; Branding (from Ksh 5,000)</option>
+            <option value="security">Cybersecurity Consultation (Ksh 7,500)</option>
+            <option value="troubleshoot">Software Troubleshooting (Ksh 1,500)</option>
+            <option value="retainer">Monthly IT Support Retainer (Ksh 15,000/mo)</option>
+            <option value="recovery">Data Recovery &amp; Backup (from Ksh 4,000)</option>
+            <option value="training">Training &amp; ICT Consultation (Ksh 3,000/hr)</option>
+            <option value="consult">Free 15-min Consultation</option>
+            <option value="custom">Custom / Multiple Services</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="b-date">Preferred Date *</label>
+            <input type="date" id="b-date" name="bdate" required />
+          </div>
+          <div class="form-group">
+            <label for="b-time">Preferred Time *</label>
+            <select id="b-time" name="btime" required>
+              <option value="" disabled selected>— Select a time slot —</option>
+              <option>8:00 AM – 10:00 AM</option>
+              <option>10:00 AM – 12:00 PM</option>
+              <option>12:00 PM – 2:00 PM</option>
+              <option>2:00 PM – 4:00 PM</option>
+              <option>4:00 PM – 6:00 PM</option>
+              <option>Saturday Morning (9 AM – 12 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="b-type">Service Delivery *</label>
+          <select id="b-type" name="btype" required>
+            <option value="" disabled selected>— On-site or Remote? —</option>
+            <option value="onsite">On-site (we come to you)</option>
+            <option value="remote">Remote (via TeamViewer / Zoom)</option>
+            <option value="dropoff">Drop-off at our office</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="b-notes">Additional Notes</label>
+          <textarea id="b-notes" name="bnotes" rows="4" placeholder="Describe your issue or any special requirements..."></textarea>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" required />
+            I agree to the <a href="#terms">Terms &amp; Conditions</a> and understand this is a booking request, not a confirmed appointment.
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-large">Confirm Booking Request</button>
+      </form>
+
+      <div class="form-success" id="booking-success" style="display:none;">
+        Booking request received! We'll confirm your appointment within 2 hours via email or WhatsApp.
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="terms">
+    <div class="section-header">
+      <p class="section-label">FAQs</p>
+      <h2>Common Questions</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>How quickly can you respond to a booking?</summary>
+        <p>We confirm all bookings within 2 business hours during working days. For urgent issues, call or WhatsApp us directly.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do you offer on-site services outside Machakos?</summary>
+        <p>Yes — we cover Machakos, Thika, Kiambu, and surrounding areas. Travel fees may apply for locations beyond 30 km from the CBD.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What payment methods do you accept?</summary>
+        <p>We accept M-Pesa, bank transfer, and cash. A 50% deposit is required for projects above Ksh 10,000.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is the free consultation really free?</summary>
+        <p>Yes — absolutely no charge for a 15-minute call to assess your needs. No obligation to proceed.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do you provide a warranty or guarantee on your work?</summary>
+        <p>All services carry a minimum 30-day workmanship guarantee. Hardware and CCTV installations come with a 3-month guarantee.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">TechVault<span class="accent">Kenya</span></span>
+        <p>Professional IT Solutions — Machakos, Kenya</p>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Reach Us</h4>
+        <p><a href="mailto:mercymwende@gmail.com">mercymwende@gmail.com</a></p>
+        <p>📞 <a href="tel:+254 797 615 639">+254 797 615 639</a></p>
+        <p>Machakos, Kenya</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 TechVault Kenya. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function handleContact(e) {
+      e.preventDefault();
+      e.target.style.display = 'none';
+      document.getElementById('contact-success').style.display = 'block';
+    }
+    function handleBooking(e) {
+      e.preventDefault();
+      e.target.style.display = 'none';
+      document.getElementById('booking-success').style.display = 'block';
+    }
+    // Set min date to today
+    const dateInput = document.getElementById('b-date');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.setAttribute('min', today);
+    }
+  </script>
+</body>
+</html>
